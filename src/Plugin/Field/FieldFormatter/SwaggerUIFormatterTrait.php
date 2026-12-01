@@ -132,9 +132,13 @@ trait SwaggerUIFormatterTrait {
    */
   final protected function addSettingsSummary(array &$summary, FormatterInterface $formatter): void {
     $supported_submit_methods = array_filter($formatter->getSetting('supported_submit_methods'));
+    $validator = $formatter->getSetting('validator');
+    assert(is_string($validator));
+    $doc_expansion = $formatter->getSetting('doc_expansion');
+    assert(is_string($doc_expansion));
     $summary[] = $this->t('Uses %validator validator, Doc Expansion of %doc_expansion, Shows top bar: %show_top_bar, Tags sorted by name: %sort_tags_by_name, Try it out support for HTTP Methods: %supported_submit_methods.', [
-      '%validator' => $formatter->getSetting('validator'),
-      '%doc_expansion' => $formatter->getSetting('doc_expansion'),
+      '%validator' => $validator,
+      '%doc_expansion' => $doc_expansion,
       '%show_top_bar' => $formatter->getSetting('show_top_bar') ? $this->t('Yes') : $this->t('No'),
       '%sort_tags_by_name' => $formatter->getSetting('sort_tags_by_name') ? $this->t('Yes') : $this->t('No'),
       '%supported_submit_methods' => !empty($supported_submit_methods) ? implode(', ', array_map('strtoupper', $supported_submit_methods)) : $this->t('None'),
