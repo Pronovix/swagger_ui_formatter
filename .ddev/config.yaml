@@ -1,5 +1,5 @@
 name: swagger-ui-formatter
-type: drupal11
+type: drupal12
 docroot: web
 php_version: "8.5"
 webserver_type: nginx-fpm

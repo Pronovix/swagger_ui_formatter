@@ -9,6 +9,7 @@ declare(strict_types = 1);
 
 use Drupal\Core\Cache\CacheableDependencyInterface;
 use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
 use Drupal\swagger_ui_formatter\Exception\SwaggerUiLibraryDiscoveryExceptionInterface;
 use Drupal\swagger_ui_formatter\SwaggerUiLibraryDiscovery\SwaggerUiLibraryDiscoveryFromDownloadedArtifact;
 
@@ -43,7 +44,7 @@ function swagger_ui_formatter_requirements(string $phase): array {
       $library_version = $swagger_ui_library_discovery->libraryVersion();
       $requirements['swagger_ui_formatter'] = [
         'title' => t('Swagger UI library'),
-        'severity' => REQUIREMENT_OK,
+        'severity' => RequirementSeverity::OK,
         'value' => $library_version,
         'description' => [
           '#markup' => t('Swagger UI library installed at %path.', [
@@ -58,7 +59,7 @@ function swagger_ui_formatter_requirements(string $phase): array {
 
         $requirements['swagger_ui_formatter_oauth_flow'] = [
           'title' => t('Swagger UI library: OAuth2 authentication'),
-          'severity' => REQUIREMENT_WARNING,
+          'severity' => RequirementSeverity::Warning,
           'description' => [
             '#markup' => t('Starting with version 5.29.0, Swagger UI moved inline JavaScript from <code>oauth2-redirect.html</code> to a new file, <code>oauth2-redirect.js</code>. This file is missing, which disables OAuth2 authentication. Update your scaffold settings. See the related <a href="@url" target="_blank">pull request</a> for details.', [
               '@url' => 'https://github.com/Pronovix/swagger_ui_formatter/pull/118',
@@ -70,7 +71,7 @@ function swagger_ui_formatter_requirements(string $phase): array {
     catch (SwaggerUiLibraryDiscoveryExceptionInterface $exception) {
       $requirements['swagger_ui_formatter'] = [
         'title' => t('Swagger UI library'),
-        'severity' => REQUIREMENT_ERROR,
+        'severity' => RequirementSeverity::Error,
         'description' => [
           // @todo Make this translatable.
           '#markup' => $exception->getMessage(),
