@@ -317,13 +317,3 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: swagger_ui_formatter.install
-
-		-
-			message: '''
-				#^Call to deprecated method clearCachedDefinitions\(\) of interface Drupal\\Core\\Asset\\LibraryDiscoveryInterface\:
-				in drupal\:11\.1\.0 and is removed from drupal\:12\.0\.0\. Use
-				LibraryDiscoveryCollector\:\:clear\(\) instead\.$#
-			'''
-			identifier: method.deprecated
-			count: 1
-			path: tests/modules/swagger_ui_formatter_test_fake_discovery/src/Service/SwaggerUiLibraryDiscovery.php

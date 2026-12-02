@@ -158,7 +158,7 @@ final class SwaggerUiLibraryDiscovery implements SwaggerUiLibraryDiscoveryInterf
     // Flush the static cache of the used service by the
     // SwaggerUIFormatterTrait, this warrants that valid library
     // gets registered when it is needed.
-    $this->libraryDiscovery->clearCachedDefinitions();
+    $this->libraryDiscovery->clear();
   }
 
 }
