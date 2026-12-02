@@ -103,18 +103,18 @@
     <rule ref="SlevomatCodingStandard.Namespaces.FullyQualifiedClassNameInAnnotation">
         <properties>
             <property name="ignoredAnnotationNames" type="array">
-                <element value="@phpstan-param">
-                <element value="@phpstan-return">
-                <element value="@phpstan-var">
+                <element value="@phpstan-param"/>
+                <element value="@phpstan-return"/>
+                <element value="@phpstan-var"/>
             </property>
         </properties>
     </rule>
     <rule ref="SlevomatCodingStandard.Commenting.ForbiddenAnnotations">
         <properties>
             <property name="forbiddenAnnotations" type="array">
-                <element value="@author">
-                <element value="@package">
-                <element value="@created">
+                <element value="@author"/>
+                <element value="@package"/>
+                <element value="@created"/>
             </property>
         </properties>
     </rule>
@@ -122,7 +122,7 @@
         <properties>
             <!-- This unifies usage of {@inheritdoc} -->
             <property name="forbiddenCommentPatterns" type="array">
-                <element value="/^\{@inheritDoc\}$/">
+                <element value="/^\{@inheritDoc\}$/"/>
             </property>
         </properties>
     </rule>
@@ -134,8 +134,8 @@
         <properties>
             <!-- This unifies usage of {@inheritdoc} -->
             <property name="ignoredAnnotationNames" type="array">
-                <element value="@file">
-                <element value="@group">
+                <element value="@file"/>
+                <element value="@group"/>
             </property>
         </properties>
     </rule>
