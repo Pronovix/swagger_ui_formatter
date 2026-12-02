@@ -4,7 +4,7 @@ declare(strict_types = 1);
 
 namespace Drupal\swagger_ui_formatter_test_fake_discovery\Service;
 
-use Drupal\Core\Asset\LibraryDiscoveryInterface;
+use Drupal\Core\Asset\LibraryDiscoveryCollector;
 use Drupal\Core\Cache\CacheTagsInvalidator;
 use Drupal\Core\Cache\CacheTagsInvalidatorInterface;
 use Drupal\Core\Cache\CacheableDependencyInterface;
@@ -52,9 +52,9 @@ final class SwaggerUiLibraryDiscovery implements SwaggerUiLibraryDiscoveryInterf
   /**
    * The library discovery.
    *
-   * @var \Drupal\Core\Asset\LibraryDiscoveryInterface
+   * @var \Drupal\Core\Asset\LibraryDiscoveryCollector
    */
-  private LibraryDiscoveryInterface $libraryDiscovery;
+  private LibraryDiscoveryCollector $libraryDiscovery;
 
   /**
    * Constructs a new object.
@@ -65,10 +65,10 @@ final class SwaggerUiLibraryDiscovery implements SwaggerUiLibraryDiscoveryInterf
    *   The state service.
    * @param \Drupal\Core\Cache\CacheTagsInvalidatorInterface $cache_tags_invalidator
    *   The cache tags invalidator service.
-   * @param \Drupal\Core\Asset\LibraryDiscoveryInterface $library_discovery
+   * @param \Drupal\Core\Asset\LibraryDiscoveryCollector $library_discovery
    *   The library discovery.
    */
-  public function __construct(OriginalSwaggerUiLibraryDiscovery $decorated, StateInterface $state, CacheTagsInvalidatorInterface $cache_tags_invalidator, LibraryDiscoveryInterface $library_discovery) {
+  public function __construct(OriginalSwaggerUiLibraryDiscovery $decorated, StateInterface $state, CacheTagsInvalidatorInterface $cache_tags_invalidator, LibraryDiscoveryCollector $library_discovery) {
     $this->decorated = $decorated;
     $this->state = $state;
     $this->cacheTagsInvalidator = $cache_tags_invalidator;
