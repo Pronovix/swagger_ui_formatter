@@ -30,13 +30,13 @@ namespace Drupal\Tests\swagger_ui_formatter\Unit {
   use Drupal\Tests\UnitTestCase;
   use Drupal\swagger_ui_formatter\Exception\SwaggerUiLibraryDiscoveryException;
   use Drupal\swagger_ui_formatter\SwaggerUiLibraryDiscovery\SwaggerUiLibraryDiscoveryFromDownloadedArtifact;
+  use PHPUnit\Framework\Attributes\CoversClass;
   use PHPUnit\Framework\MockObject\MockObject;
 
   /**
    * Tests the Swagger UI library discovery from downloaded artifact.
-   *
-   * @covers \Drupal\swagger_ui_formatter\SwaggerUiLibraryDiscovery\SwaggerUiLibraryDiscoveryFromDownloadedArtifact
    */
+  #[CoversClass(SwaggerUiLibraryDiscoveryFromDownloadedArtifact::class)]
   final class SwaggerUiLibraryDiscoveryFromDownloadedArtifactTest extends UnitTestCase {
 
     /**

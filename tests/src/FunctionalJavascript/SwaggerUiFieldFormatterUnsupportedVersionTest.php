@@ -9,12 +9,14 @@ use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\StreamWrapper\PublicStream;
 use Drupal\Core\Url;
 use Drupal\FunctionalJavascriptTests\WebDriverTestBase;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the unsupported version message rendering in field formatters.
  *
  * @internal This class is not part of the module's public programming API.
  */
+#[RunTestsInSeparateProcesses]
 final class SwaggerUiFieldFormatterUnsupportedVersionTest extends WebDriverTestBase {
 
   /**

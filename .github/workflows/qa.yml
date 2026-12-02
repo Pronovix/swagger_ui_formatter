@@ -26,8 +26,8 @@ jobs:
 
     - name: Setup env
       run: |
-        ddev config --php-version 8.1
-        ddev dotenv set .ddev/.env --drupal-core "10.5.6"
+        ddev config --php-version 8.5
+        ddev dotenv set .ddev/.env --drupal-core "^12"
         ddev dotenv set .ddev/.env --composer-no-security-blocking 1
         # Skip hooks and run commands directly to ensure when they fail
         # the step also fails immediately.
@@ -43,22 +43,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: ["8.1", "8.2", "8.3", "8.4"]
+        php_version: ["8.3", "8.4", "8.5"]
         db_version: ["mariadb:10.11"]
         # TODO Get version range from composer.json dynamically.
         # Hint: --prefer-lowest or COMPOSER_PREFER_LOWEST=1 does not work
         # with ddev poser because it runs `composer install` not
         # `composer update`.
-        drupal_core_version: ["10.5.6", "^10.5.6", "11.2.10", "^11.2.10"]
+        drupal_core_version: ["11.2.10", "^11.2.10", "^12.0.0"]
         exclude:
-          - php_version: "8.1"
-            drupal_core_version: "11.2.10"
-          - php_version: "8.2"
-            drupal_core_version: "11.2.10"
-          - php_version: "8.1"
-            drupal_core_version: "^11.2.10"
-          - php_version: "8.2"
-            drupal_core_version: "^11.2.10"
+          - php_version: "8.3"
+            drupal_core_version: "^12.0.0"
+          - php_version: "8.4"
+            drupal_core_version: "^12.0.0"
 
     steps:
     - name: Checkout Swagger UI Formatter
@@ -75,9 +71,6 @@ jobs:
         ddev config --database ${{ matrix.db_version }}
         ddev dotenv set .ddev/.env --drupal-core "${{ matrix.drupal_core_version }}"
         # Mitigation for https://github.com/ddev/ddev-selenium-standalone-chrome/issues/76.
-        if [[ "${{ matrix.drupal_core_version }}" == 10* ]] || [[ "${{ matrix.drupal_core_version }}" == ^10* ]]; then
-            ddev dotenv set .ddev/.env --drupal-test-webdriver-w3c false
-        fi
         ddev dotenv set .ddev/.env --composer-no-security-blocking 1
         # Skip hooks and run commands directly to ensure when they fail
         # the step also fails immediately.

@@ -4,27 +4,26 @@ declare(strict_types = 1);
 
 namespace Drupal\swagger_ui_formatter\Plugin\Field\FieldFormatter;
 
+use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Field\FormatterBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\link\Plugin\Field\FieldType\LinkItem;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Plugin implementation of Swagger UI link field formatter.
- *
- * @FieldFormatter(
- *   id = "swagger_ui_link",
- *   label = @Translation("Swagger UI"),
- *   field_types = {
- *     "link"
- *   }
- * )
  */
+#[FieldFormatter(
+  id: 'swagger_ui_link',
+  label: new TranslatableMarkup('Swagger UI'),
+  field_types: ['link'],
+)]
 final class SwaggerUILinkFormatter extends FormatterBase implements ContainerFactoryPluginInterface {
 
   use SwaggerUIFormatterTrait;

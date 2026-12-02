@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace Drupal\swagger_ui_formatter\Plugin\Field\FieldFormatter;
 
+use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemInterface;
 use Drupal\Core\Field\FieldItemListInterface;
@@ -11,6 +12,7 @@ use Drupal\Core\File\Exception\InvalidStreamWrapperException;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\file\FileInterface;
 use Drupal\file\Plugin\Field\FieldFormatter\FileFormatterBase;
@@ -19,15 +21,12 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Plugin implementation of Swagger UI file field formatter.
- *
- * @FieldFormatter(
- *   id = "swagger_ui_file",
- *   label = @Translation("Swagger UI"),
- *   field_types = {
- *     "file"
- *   }
- * )
  */
+#[FieldFormatter(
+  id: 'swagger_ui_file',
+  label: new TranslatableMarkup('Swagger UI'),
+  field_types: ['file'],
+)]
 final class SwaggerUIFileFormatter extends FileFormatterBase implements ContainerFactoryPluginInterface {
 
   use SwaggerUIFormatterTrait;
